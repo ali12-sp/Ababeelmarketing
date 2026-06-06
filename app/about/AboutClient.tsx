@@ -151,12 +151,20 @@ export default function AboutClient() {
         </div>
       </section>
 
-      {/* Stats — dark */}
-      <section className="section-pad relative overflow-hidden" style={{ background: "#0B1628" }}>
-        <div className="absolute inset-0 pointer-events-none" aria-hidden>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px]"
-            style={{ background: "radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%)" }} />
-        </div>
+      {/* Stats — Split Luxury dark */}
+      <section className="section-pad relative overflow-hidden"
+        style={{ background: "linear-gradient(180deg, #0D1E38 0%, #0B1628 100%)" }}>
+        {/* Gold top border */}
+        <div className="absolute top-0 left-0 right-0 h-px"
+          style={{ background: "linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent)" }} />
+        {/* Gold radial glow */}
+        <div className="absolute inset-0 pointer-events-none"
+          style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.10) 0%, transparent 65%)" }} />
+        {/* Corner brackets */}
+        <div className="absolute top-8 left-8 w-12 h-12 pointer-events-none"
+          style={{ borderTop: "1px solid rgba(201,168,76,0.3)", borderLeft: "1px solid rgba(201,168,76,0.3)" }} />
+        <div className="absolute bottom-8 right-8 w-12 h-12 pointer-events-none"
+          style={{ borderBottom: "1px solid rgba(201,168,76,0.3)", borderRight: "1px solid rgba(201,168,76,0.3)" }} />
         <div className="container-custom relative z-10">
           <div className="text-center mb-14">
             <p className="text-[10px] font-medium uppercase tracking-[0.3em] mb-4" style={{ color: "#C9A84C" }}>Numbers</p>

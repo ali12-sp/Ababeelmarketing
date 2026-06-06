@@ -31,10 +31,12 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <PageWrapper>
       {/* Hero — cinematic with image */}
-      <section className="relative h-[55vh] min-h-[380px] overflow-hidden flex items-end" style={{ background: "#0B1628" }}>
-        <Image src={post.image} alt={post.title} fill className="object-cover" sizes="100vw" priority style={{ opacity: 0.3 }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(11,22,40,0.9) 0%, rgba(11,22,40,0.4) 50%, rgba(11,22,40,0.85) 100%)" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 20%, rgba(11,22,40,0.97) 100%)" }} />
+      <section className="relative h-[55vh] min-h-[380px] overflow-hidden flex items-end"
+        style={{ background: "linear-gradient(180deg, #0D1E38 0%, #0B1628 100%)" }}>
+        <Image src={post.image} alt={post.title} fill className="object-cover" sizes="100vw" priority style={{ opacity: 0.32 }} />
+        {/* Radial vignette — no harsh solid sides */}
+        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, rgba(11,22,40,0.1) 0%, rgba(11,22,40,0.55) 65%, rgba(11,22,40,0.88) 100%)" }} />
+        <div className="absolute bottom-0 left-0 right-0 h-2/3" style={{ background: "linear-gradient(180deg, transparent 0%, rgba(11,22,40,0.95) 100%)" }} />
         {/* Gold top border */}
         <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent)" }} />
         {/* Corner brackets */}
@@ -112,7 +114,8 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           {/* CTA */}
-          <div className="mt-14 p-8 rounded-sm relative overflow-hidden" style={{ background: "#0B1628", border: "1px solid rgba(201,168,76,0.2)" }}>
+          <div className="mt-14 p-8 rounded-sm relative overflow-hidden"
+            style={{ background: "linear-gradient(135deg, #0D1E38 0%, #0B1628 100%)", border: "1px solid rgba(201,168,76,0.2)" }}>
             <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: "linear-gradient(90deg, #C9A84C, rgba(201,168,76,0.2))" }} />
             <div className="absolute top-4 right-4 w-12 h-12" style={{ borderTop: "1px solid rgba(201,168,76,0.3)", borderRight: "1px solid rgba(201,168,76,0.3)" }} />
             <h3 className="text-[26px] font-light mb-2" style={{ fontFamily: "Cormorant Garamond, serif", color: "#FFFFFF" }}>Ready to Invest?</h3>

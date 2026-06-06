@@ -137,7 +137,7 @@ export default function Navbar() {
             exit={{ opacity: 0, x: "100%" }}
             transition={{ type: "tween", duration: 0.3 }}
             className="fixed inset-0 z-40 lg:hidden flex flex-col"
-            style={{ background: "#0B1628" }}
+            style={{ background: "linear-gradient(180deg, #0D1E38 0%, #0B1628 100%)" }}
           >
             <div className="flex items-center justify-between h-20 px-6 border-b border-[rgba(201,168,76,0.15)]">
               <div className="flex items-center gap-2">

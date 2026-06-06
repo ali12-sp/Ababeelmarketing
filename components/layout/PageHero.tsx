@@ -17,7 +17,7 @@ export default function PageHero({ label, title, subtitle, image, size = "defaul
   return (
     <section
       className={`relative flex items-center justify-center overflow-hidden ${minH}`}
-      style={{ background: "#0B1628" }}
+      style={{ background: "linear-gradient(180deg, #0D1E38 0%, #0B1628 100%)" }}
     >
       {/* Background image (optional) */}
       {image && (

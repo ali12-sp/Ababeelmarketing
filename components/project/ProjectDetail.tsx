@@ -24,11 +24,13 @@ export default function ProjectDetail({ project }: Props) {
   return (
     <>
       {/* Hero — full cinematic with architectural gold details */}
-      <section className="relative h-[72vh] min-h-[500px] flex items-end overflow-hidden" style={{ background: "#0B1628" }}>
-        <Image src={project.heroImage} alt={project.name} fill className="object-cover" priority sizes="100vw" style={{ opacity: 0.38 }} />
-        {/* Layered gradient */}
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(11,22,40,0.8) 0%, rgba(11,22,40,0.3) 50%, rgba(11,22,40,0.7) 100%)" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(11,22,40,0.1) 0%, rgba(11,22,40,0.95) 100%)" }} />
+      <section className="relative h-[72vh] min-h-[500px] flex items-end overflow-hidden"
+        style={{ background: "linear-gradient(160deg, #0D1E38 0%, #0B1628 100%)" }}>
+        <Image src={project.heroImage} alt={project.name} fill className="object-cover" priority sizes="100vw" style={{ opacity: 0.42 }} />
+        {/* Radial vignette — natural edge darkening, centre stays visible */}
+        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, rgba(11,22,40,0.15) 0%, rgba(11,22,40,0.55) 65%, rgba(11,22,40,0.88) 100%)" }} />
+        {/* Bottom readability fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-2/3" style={{ background: "linear-gradient(180deg, transparent 0%, rgba(11,22,40,0.85) 100%)" }} />
         {/* Gold top border */}
         <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent)" }} />
         {/* Gold architectural brackets */}
@@ -224,8 +226,20 @@ export default function ProjectDetail({ project }: Props) {
         </div>
       </section>
 
-      {/* Overseas — dark accent strip */}
-      <section className="section-pad" style={{ background: "#0B1628" }}>
+      {/* Overseas — Split Luxury dark */}
+      <section className="section-pad relative overflow-hidden"
+        style={{ background: "linear-gradient(180deg, #0D1E38 0%, #0B1628 100%)" }}>
+        {/* Gold top border */}
+        <div className="absolute top-0 left-0 right-0 h-px"
+          style={{ background: "linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent)" }} />
+        {/* Gold radial glow */}
+        <div className="absolute inset-0 pointer-events-none"
+          style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.09) 0%, transparent 60%)" }} />
+        {/* Corner brackets */}
+        <div className="absolute top-8 right-8 w-12 h-12 pointer-events-none"
+          style={{ borderTop: "1px solid rgba(201,168,76,0.3)", borderRight: "1px solid rgba(201,168,76,0.3)" }} />
+        <div className="absolute bottom-8 left-8 w-12 h-12 pointer-events-none"
+          style={{ borderBottom: "1px solid rgba(201,168,76,0.3)", borderLeft: "1px solid rgba(201,168,76,0.3)" }} />
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>

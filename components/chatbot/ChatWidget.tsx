@@ -138,15 +138,16 @@ export default function ChatWidget() {
             transition={{ type: "spring", damping: 28, stiffness: 300 }}
             className="fixed bottom-28 right-6 z-50 w-[360px] max-w-[calc(100vw-24px)] flex flex-col rounded-lg overflow-hidden shadow-2xl"
             style={{
-              background: "#132040",
-              border: "1px solid rgba(201,168,76,0.25)",
+              background: "linear-gradient(180deg, #0D1E38 0%, #0B1628 100%)",
+              border: "1px solid rgba(201,168,76,0.28)",
               height: "min(520px, calc(100vh - 160px))",
+              boxShadow: "0 24px 60px rgba(11,22,40,0.5), 0 0 0 1px rgba(201,168,76,0.1)",
             }}
           >
             {/* Header */}
             <div
               className="flex items-center gap-3 px-4 py-3 shrink-0"
-              style={{ borderBottom: "1px solid rgba(201,168,76,0.15)", background: "#0B1628" }}
+              style={{ borderBottom: "1px solid rgba(201,168,76,0.15)", background: "linear-gradient(180deg, #0D1E38 0%, #0F1E35 100%)" }}
             >
               <div
                 className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-[#0B1628] shrink-0"

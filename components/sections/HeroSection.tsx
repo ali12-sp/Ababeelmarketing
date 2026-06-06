@@ -34,7 +34,8 @@ function Particles() {
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden" style={{ background: "#0B1628" }}>
+    <section className="relative min-h-screen flex items-center overflow-hidden"
+      style={{ background: "linear-gradient(160deg, #0D1E38 0%, #0B1628 60%, #091422 100%)" }}>
       {/* Full-bleed background image */}
       <div className="absolute inset-0">
         <Image

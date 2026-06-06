@@ -140,10 +140,37 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0 1.5rem;
 }
 
+/* ─── Split Luxury dark section helper ──────────────────────────────────
+   Use this class on any dark zone. It provides: gradient depth + gold
+   top border + gold radial glow. Drop the plain #0B1628 background and
+   use .sl-dark instead (or combine with inline style for override).    */
+.sl-dark {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0D1E38 0%, #0B1628 100%);
+}
+.sl-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.09) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+.sl-dark::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent);
+  z-index: 1;
+}
+.sl-dark > * { position: relative; z-index: 2; }
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--color-navy); }
-::-webkit-scrollbar-thumb { background: var(--color-navy-mid); border-radius: 3px; }
+::-webkit-scrollbar-track { background: #F9F7F3; }
+::-webkit-scrollbar-thumb { background: #E5E0D8; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
 
 /* Selection */
