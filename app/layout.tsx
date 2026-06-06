@@ -34,14 +34,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body className="w-full min-h-screen">
         <div className="grain-overlay" aria-hidden="true" />
         <div id="cursor-dot" aria-hidden="true" />
         <div id="cursor-ring" aria-hidden="true" />
         <div id="scroll-progress" aria-hidden="true" />
         <ClientEffects />
         <Navbar />
-        <main className="pt-20">{children}</main>
+        <main className="pt-20 w-full">{children}</main>
         <Footer />
         <ChatWidget />
         <a

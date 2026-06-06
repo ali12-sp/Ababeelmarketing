@@ -15,7 +15,7 @@ const YoutubeIcon = () => (
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden" style={{ background: "linear-gradient(180deg, #0D1E38 0%, #0B1628 100%)" }}>
+    <footer className="relative overflow-hidden w-full" style={{ background: "linear-gradient(180deg, #0D1E38 0%, #0B1628 100%)" }}>
       {/* Gold top border */}
       <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent)" }} />
 
@@ -30,7 +30,7 @@ export default function Footer() {
       <div className="absolute bottom-8 right-8 w-12 h-12 pointer-events-none"
         style={{ borderBottom: "1px solid rgba(201,168,76,0.3)", borderRight: "1px solid rgba(201,168,76,0.3)" }} />
 
-      <div className="container-custom py-16 relative z-10">
+      <div className="container-custom pt-14 pb-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 
           {/* Brand */}
