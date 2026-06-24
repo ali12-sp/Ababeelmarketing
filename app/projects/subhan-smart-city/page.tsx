@@ -5,8 +5,9 @@ import ProjectDetail from "@/components/project/ProjectDetail";
 import PageWrapper from "@/components/layout/PageWrapper";
 
 export const metadata: Metadata = {
-  title: "Subhan Smart City | Premium Plots in Gujranwala",
-  description: "Invest in Subhan Smart City — smart city development in Gujranwala with 5 Marla, 10 Marla & 1 Kanal plots. Booking open now.",
+  title: "Subhan Smart City | Premium Plots in Mardan",
+  description:
+    "Invest in Subhan Smart City in Mardan with flexible plot options and guided support. Booking open now.",
 };
 
 export default function SubhanSmartCityPage() {

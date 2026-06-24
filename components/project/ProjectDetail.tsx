@@ -25,22 +25,32 @@ export default function ProjectDetail({ project }: Props) {
     <>
       {/* Hero — full cinematic with architectural gold details */}
       <section className="relative h-[72vh] min-h-[500px] flex items-end overflow-hidden"
-        style={{ background: "linear-gradient(160deg, #0D1E38 0%, #0B1628 100%)" }}>
-        <Image src={project.heroImage} alt={project.name} fill className="object-cover" priority sizes="100vw" style={{ opacity: 0.42 }} />
+        style={{ background: "#1F365F" }}>
+        <div className="absolute inset-0 bg-[linear-gradient(120deg,#1B2F56_0%,#2A4575_54%,#3D5A97_100%)]" />
+        <motion.div
+          className="absolute -right-24 top-8 h-[420px] w-[520px] rounded-full bg-[radial-gradient(ellipse,rgba(242,217,138,0.18)_0%,rgba(242,217,138,0.06)_42%,transparent_70%)] blur-2xl"
+          animate={{ x: [-18, 18, -18], y: [0, 22, 0], scale: [1, 1.08, 1] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute -left-28 bottom-0 h-[360px] w-[440px] rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0.04)_45%,transparent_72%)] blur-2xl"
+          animate={{ x: [14, -14, 14], y: [10, -14, 10], scale: [1.04, 0.96, 1.04] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        />
         {/* Radial vignette — natural edge darkening, centre stays visible */}
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, rgba(11,22,40,0.15) 0%, rgba(11,22,40,0.55) 65%, rgba(11,22,40,0.88) 100%)" }} />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_76%_18%,rgba(242,217,138,0.12),transparent_42%),radial-gradient(ellipse_at_18%_82%,rgba(255,255,255,0.07),transparent_46%),linear-gradient(180deg,rgba(5,16,38,0.06)_0%,rgba(17,31,59,0.38)_100%)]" />
         {/* Bottom readability fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-2/3" style={{ background: "linear-gradient(180deg, transparent 0%, rgba(11,22,40,0.85) 100%)" }} />
+        <div className="absolute inset-0 opacity-[0.10] [background-image:repeating-linear-gradient(135deg,transparent_0,transparent_34px,rgba(255,255,255,0.55)_35px,transparent_36px)]" />
         {/* Gold top border */}
         <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent)" }} />
         {/* Gold architectural brackets */}
-        <div className="absolute top-10 left-10 w-20 h-20 pointer-events-none" style={{ borderTop: "1px solid rgba(201,168,76,0.4)", borderLeft: "1px solid rgba(201,168,76,0.4)" }} />
-        <div className="absolute top-10 right-10 w-20 h-20 pointer-events-none" style={{ borderTop: "1px solid rgba(201,168,76,0.4)", borderRight: "1px solid rgba(201,168,76,0.4)" }} />
+        <div className="absolute top-10 left-10 w-20 h-20 pointer-events-none" style={{ borderTop: "1px solid rgba(201,168,76,0.3)", borderLeft: "1px solid rgba(201,168,76,0.3)" }} />
+        <div className="absolute top-10 right-10 w-20 h-20 pointer-events-none" style={{ borderTop: "1px solid rgba(201,168,76,0.3)", borderRight: "1px solid rgba(201,168,76,0.3)" }} />
         {/* Gold radial glow */}
-        <div className="absolute top-0 right-0 w-96 h-96 pointer-events-none" style={{ background: "radial-gradient(ellipse at top right, rgba(201,168,76,0.12) 0%, transparent 65%)" }} />
+        <div className="absolute top-0 right-0 w-96 h-96 pointer-events-none" style={{ background: "radial-gradient(ellipse at top right, rgba(201,168,76,0.08) 0%, transparent 65%)" }} />
 
         <div className="container-custom relative z-10 pb-16">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+          <div>
             {/* Eyebrow */}
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-[#C9A84C] opacity-70" />
@@ -49,11 +59,11 @@ export default function ProjectDetail({ project }: Props) {
             <h1 className="text-[52px] sm:text-[80px] text-white font-light mb-3" style={{ fontFamily: "Cormorant Garamond, serif", letterSpacing: "-0.03em" }}>
               {project.name}
             </h1>
-            <div className="flex items-center gap-2" style={{ color: "#8B9BB4" }}>
-              <MapPin size={15} className="text-[#C9A84C]" />
+            <div className="flex items-center gap-2 text-[#EEF4FF]">
+              <MapPin size={15} className="text-[#F2D98A]" />
               {project.location}
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -175,11 +185,13 @@ export default function ProjectDetail({ project }: Props) {
               <p className="text-xs mt-2" style={{ color: "#8B96A8" }}>* 20% down payment. Prices exclusive of taxes.</p>
 
               <div className="flex flex-wrap gap-3 mt-6">
-                <button className="inline-flex items-center gap-2 px-6 py-3 rounded-sm text-sm font-medium transition-all hover:-translate-y-0.5"
-                  style={{ background: "#C9A84C", color: "#0B1628" }}>
-                  <Download size={15} /> Download Brochure
-                </button>
-                <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-sm text-sm font-medium transition-all hover:-translate-y-0.5"
+                {project.brochure && (
+                  <a href={project.brochure.image} download className="inline-flex items-center gap-2 px-6 py-3 rounded-sm text-sm font-medium transition-all hover:-translate-y-0.5"
+                    style={{ background: "#C9A84C", color: "#0B1628" }}>
+                    <Download size={15} /> Download Brochure
+                  </a>
+                )}
+                <Link href={`/contact?project=${encodeURIComponent(project.name)}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-sm text-sm font-medium transition-all hover:-translate-y-0.5"
                   style={{ border: "1.5px solid #C9A84C", color: "#C9A84C" }}>
                   Enquire Now <ArrowRight size={15} />
                 </Link>
@@ -226,38 +238,38 @@ export default function ProjectDetail({ project }: Props) {
         </div>
       </section>
 
-      {/* Overseas — Split Luxury dark */}
+      {/* Overseas — Split Luxury light */}
       <section className="section-pad relative overflow-hidden"
-        style={{ background: "linear-gradient(180deg, #0D1E38 0%, #0B1628 100%)" }}>
+        style={{ background: "linear-gradient(180deg, #FFFDF8 0%, #FAF8F5 100%)" }}>
         {/* Gold top border */}
         <div className="absolute top-0 left-0 right-0 h-px"
-          style={{ background: "linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent)" }} />
+          style={{ background: "linear-gradient(90deg, transparent, rgba(201,168,76,0.4) 30%, rgba(201,168,76,0.4) 70%, transparent)" }} />
         {/* Gold radial glow */}
         <div className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.09) 0%, transparent 60%)" }} />
+          style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 60%)" }} />
         {/* Corner brackets */}
         <div className="absolute top-8 right-8 w-12 h-12 pointer-events-none"
-          style={{ borderTop: "1px solid rgba(201,168,76,0.3)", borderRight: "1px solid rgba(201,168,76,0.3)" }} />
+          style={{ borderTop: "1px solid rgba(201,168,76,0.2)", borderRight: "1px solid rgba(201,168,76,0.2)" }} />
         <div className="absolute bottom-8 left-8 w-12 h-12 pointer-events-none"
-          style={{ borderBottom: "1px solid rgba(201,168,76,0.3)", borderLeft: "1px solid rgba(201,168,76,0.3)" }} />
+          style={{ borderBottom: "1px solid rgba(201,168,76,0.2)", borderLeft: "1px solid rgba(201,168,76,0.2)" }} />
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.25em] mb-4" style={{ color: "#C9A84C" }}>Overseas Buyers</p>
-              <h2 className="text-[40px] font-light mb-6" style={{ fontFamily: "Cormorant Garamond, serif", color: "#FFFFFF" }}>
+              <h2 className="text-[40px] font-light mb-6" style={{ fontFamily: "Cormorant Garamond, serif", color: "#1A1A2E" }}>
                 Invest from <span style={{ color: "#C9A84C", fontStyle: "italic" }}>Anywhere</span>
               </h2>
-              <p className="leading-relaxed mb-6" style={{ color: "#8B9BB4" }}>
+              <p className="leading-relaxed mb-6" style={{ color: "#5A6478" }}>
                 We've helped hundreds of overseas Pakistanis in UAE, UK, USA, Saudi Arabia, and Canada invest securely. All documentation handled remotely.
               </p>
               <div className="space-y-3 mb-8">
                 {["Complete documentation handled remotely", "Prices in USD, AED, GBP on request", "NRB investment guide provided", "Video call with sales team available", "Power of Attorney service available"].map((pt) => (
-                  <div key={pt} className="flex items-center gap-2.5 text-sm" style={{ color: "#8B9BB4" }}>
+                  <div key={pt} className="flex items-center gap-2.5 text-sm" style={{ color: "#5A6478" }}>
                     <CheckCircle size={14} style={{ color: "#C9A84C" }} className="shrink-0" />{pt}
                   </div>
                 ))}
               </div>
-              <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923001234567"}?text=Hi, I'm an overseas buyer interested in ${project.name}`} target="_blank" rel="noopener noreferrer"
+              <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923179615478"}?text=Hi, I'm an overseas buyer interested in ${project.name}`} target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-sm text-sm font-medium transition-all hover:-translate-y-1"
                 style={{ background: "#25D366", color: "white" }}>
                 <MessageCircle size={16} /> Book a Video Call
@@ -269,10 +281,10 @@ export default function ProjectDetail({ project }: Props) {
                 { label: "AED", value: `AED ${Math.round(project.plotSizes[0].pricePKR / 77).toLocaleString()}` },
                 { label: "GBP", value: `£${Math.round(project.plotSizes[0].pricePKR / 350).toLocaleString()}` },
               ].map((item) => (
-                <div key={item.label} className="p-5 rounded-sm text-center" style={{ background: "rgba(201,168,76,0.08)", border: "1px solid rgba(201,168,76,0.2)" }}>
-                  <div className="text-xs mb-2" style={{ color: "#8B9BB4" }}>{item.label}</div>
+                <div key={item.label} className="p-5 rounded-sm text-center" style={{ background: "white", border: "1px solid rgba(201,168,76,0.25)", boxShadow: "0 4px 12px rgba(26,26,46,0.03)" }}>
+                  <div className="text-xs mb-2" style={{ color: "#5A6478" }}>{item.label}</div>
                   <div className="text-xl font-light" style={{ fontFamily: "Cormorant Garamond, serif", color: "#C9A84C" }}>{item.value}</div>
-                  <div className="text-xs mt-1" style={{ color: "#8B9BB4" }}>{project.plotSizes[0].size}</div>
+                  <div className="text-xs mt-1" style={{ color: "#5A6478" }}>{project.plotSizes[0].size}</div>
                 </div>
               ))}
             </div>

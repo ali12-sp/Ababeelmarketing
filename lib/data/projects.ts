@@ -7,6 +7,27 @@ export interface PlotSize {
   monthlyInstallment5yr: number;
 }
 
+export interface ProjectPricingRow {
+  plotSize: string;
+  totalCost: string;
+  downPayment: string;
+  monthlyInstallment: string;
+  duration: string;
+}
+
+export interface ProjectBrochure {
+  image: string;
+  alt: string;
+  plotSizes: string[];
+  ratePerMarla: string;
+  installmentPlan: string;
+  downPayment: string;
+  chargesNote: string;
+  pricingRows?: ProjectPricingRow[];
+  showPreview?: boolean;
+  showWhatsappCta?: boolean;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -27,6 +48,13 @@ export interface Project {
   developmentProgress: number;
   lat: number;
   lng: number;
+  type: string;
+  detail: string;
+  model: string;
+  highlights: string[];
+  cta: string;
+  imageAlt: string;
+  brochure?: ProjectBrochure;
 }
 
 export const projects: Project[] = [
@@ -34,16 +62,16 @@ export const projects: Project[] = [
     id: "merry-land",
     name: "Merry Land",
     slug: "merry-land",
-    location: "Lahore, Punjab",
-    city: "Lahore",
+    location: "Mardan, Khyber Pakhtunkhwa",
+    city: "Mardan",
     totalPlots: 450,
     availablePlots: 186,
     status: "Development Phase",
     statusColor: "warning",
     description: [
-      "Merry Land is Ababeel's flagship residential project nestled in the heart of Lahore — Pakistan's cultural capital and fastest-growing real estate market. Designed with the vision of creating a self-contained community, Merry Land offers premium plots ranging from 3 to 10 Marla in a meticulously planned layout.",
-      "The project features wide tree-lined boulevards, underground utilities, and a full suite of modern amenities. Every plot is LDA-approved, ensuring complete legal protection and investment security for buyers both in Pakistan and abroad.",
-      "With construction progressing rapidly and an expected completion in Q4 2026, now is the ideal time to secure your plot at pre-launch prices. Flexible installment plans make ownership accessible for everyone.",
+      "Merry Land is Ababeel's flagship residential project in Mardan. Designed with the vision of creating a self-contained community, Merry Land offers premium plots ranging from 3 to 10 Marla in a carefully planned layout.",
+      "The project features wide tree-lined boulevards, underground utilities, and a full suite of modern amenities, giving buyers a clear path toward secure plot ownership in Mardan.",
+      "With construction progressing rapidly and an expected completion in Q4 2026, now is the ideal time to secure your plot. Flexible installment plans make ownership accessible for families and investors.",
     ],
     plotSizes: [
       {
@@ -83,8 +111,7 @@ export const projects: Project[] = [
       "Underground Electricity",
       "Street Lighting",
     ],
-    heroImage:
-      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80",
+    heroImage: "/images/hero/merry-land-entrance-road.png",
     galleryImages: [
       "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80",
       "https://images.unsplash.com/photo-1582407947304-fd86f28f3861?w=800&q=80",
@@ -93,27 +120,41 @@ export const projects: Project[] = [
       "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80",
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
     ],
-    mapSrc:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108887.5788803888!2d74.23149!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc23abe6ccc7e2462!2sLahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1701234567890",
+    mapSrc: "https://www.google.com/maps?q=Merry%20Land%20Mardan&output=embed",
     expectedCompletion: "Q4 2026",
     developmentProgress: 45,
-    lat: 31.5204,
-    lng: 74.3587,
+    lat: 34.1989,
+    lng: 72.0231,
+    type: "Housing Society",
+    detail: "Merry Land brings together planned community living and plot-based investment in Mardan. The project is positioned for buyers seeking residential or commercial land with a clear, guided investment process.",
+    model: "Plot-Based Investment",
+    highlights: ["Residential plots", "Commercial opportunities", "Mardan location"],
+    cta: "Enquire Now",
+    imageAlt: "Merry Land Housing Society entrance in Mardan",
+    brochure: {
+      image: "/images/brochures/merry-land-payment-schedule.png",
+      alt: "Merry Land Housing Society payment schedule brochure",
+      plotSizes: ["3 Marla", "5 Marla", "6 Marla", "8 Marla", "10 Marla", "20 Marla"],
+      ratePerMarla: "PKR 600,000 per Marla",
+      installmentPlan: "4 Year Installment Plan",
+      downPayment: "20%",
+      chargesNote: "No development charges or possession charges",
+    },
   },
   {
     id: "subhan-smart-city",
     name: "Subhan Smart City",
     slug: "subhan-smart-city",
-    location: "Gujranwala, Punjab",
-    city: "Gujranwala",
+    location: "Mardan, Khyber Pakhtunkhwa",
+    city: "Mardan",
     totalPlots: 620,
     availablePlots: 310,
     status: "Booking Open",
     statusColor: "success",
     description: [
-      "Subhan Smart City is a visionary urban development project in Gujranwala — one of Punjab's most industrially dynamic cities. With a total of 620 residential plots, this project is designed around the principles of modern smart-city planning: intelligent infrastructure, sustainable development, and community-centric living.",
-      "From 5 Marla family plots to spacious 1 Kanal estates, Subhan Smart City caters to every lifestyle and investment appetite. The project features state-of-the-art smart infrastructure, wide tree-lined boulevards, and premium amenities that rival international standards.",
-      "With bookings now officially open, early investors benefit from the most competitive prices and the widest selection of premium plots. This is your opportunity to be part of Gujranwala's most ambitious development.",
+      "Subhan Smart City is a modern housing society project in Mardan. With a total of 620 residential plots, this project is designed around planned infrastructure, sustainable development, and community-focused living.",
+      "From 5 Marla family plots to spacious 1 Kanal estates, Subhan Smart City caters to different lifestyle and investment goals in Mardan.",
+      "With bookings now officially open, early investors benefit from competitive prices and a wide selection of plots. This is your opportunity to be part of a growing Mardan development.",
     ],
     plotSizes: [
       {
@@ -153,8 +194,7 @@ export const projects: Project[] = [
       "Underground Utilities",
       "Fiber Internet Ready",
     ],
-    heroImage:
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1920&q=80",
+    heroImage: "/images/hero/subhan-smart-city-wide-lawn.png",
     galleryImages: [
       "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80",
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
@@ -163,12 +203,58 @@ export const projects: Project[] = [
       "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80",
       "https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?w=800&q=80",
     ],
-    mapSrc:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108887.5788803888!2d74.18!3d32.16!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391f27003f6e5b9b%3A0x4e9e5d0a6e6a7f3!2sGujranwala%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1701234567890",
+    mapSrc: "https://www.google.com/maps?q=Subhan%20Smart%20City%20Mardan&output=embed",
     expectedCompletion: "Q2 2027",
     developmentProgress: 20,
-    lat: 32.1617,
-    lng: 74.1883,
+    lat: 34.1989,
+    lng: 72.0231,
+    type: "Housing Society",
+    detail: "Subhan Smart City is a modern housing society opportunity in Mardan. It is designed for families, buyers, and investors looking for plot ownership within a planned development environment.",
+    model: "Plot-Based Investment",
+    highlights: ["Housing society", "Flexible plot options", "Mardan location"],
+    cta: "Enquire Now",
+    imageAlt: "Subhan Smart City entrance and green landscape in Mardan",
+    brochure: {
+      image: "/images/brochures/subhan-smart-city-payment-schedule.png",
+      alt: "Subhan Smart City payment schedule brochure",
+      plotSizes: ["5 Marla", "8 Marla", "10 Marla", "20 Marla"],
+      ratePerMarla: "PKR 450,000 per Marla",
+      installmentPlan: "4 Years / 48 Months",
+      downPayment: "20%",
+      chargesNote: "No development or possession charges",
+      showPreview: true,
+      showWhatsappCta: true,
+      pricingRows: [
+        {
+          plotSize: "5 Marla",
+          totalCost: "PKR 2,250,000",
+          downPayment: "PKR 450,000",
+          monthlyInstallment: "PKR 37,500",
+          duration: "48 Months",
+        },
+        {
+          plotSize: "8 Marla",
+          totalCost: "PKR 3,600,000",
+          downPayment: "PKR 720,000",
+          monthlyInstallment: "PKR 60,000",
+          duration: "48 Months",
+        },
+        {
+          plotSize: "10 Marla",
+          totalCost: "PKR 4,500,000",
+          downPayment: "PKR 900,000",
+          monthlyInstallment: "PKR 75,000",
+          duration: "48 Months",
+        },
+        {
+          plotSize: "20 Marla",
+          totalCost: "PKR 9,000,000",
+          downPayment: "PKR 1,800,000",
+          monthlyInstallment: "PKR 150,000",
+          duration: "48 Months",
+        },
+      ],
+    },
   },
 ];
 

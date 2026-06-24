@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import ChatWidget from "@/components/chatbot/ChatWidget";
 import ClientEffects from "@/components/layout/ClientEffects";
+import ChatWidget from "@/components/chatbot/ChatWidget";
 
 export const metadata: Metadata = {
   title: {
@@ -11,14 +11,14 @@ export const metadata: Metadata = {
     template: "%s | Ababeel Marketing & Developers",
   },
   description:
-    "Invest in Merry Land Lahore and Subhan Smart City Gujranwala. Premium LDA-approved residential plots with easy installment plans. Pakistan's trusted real estate developer.",
+    "Explore Govt-approved real estate and housing investment opportunities in Mardan with Ababeel Marketing & Developers.",
   keywords: [
     "real estate Pakistan",
-    "Merry Land Lahore",
-    "Subhan Smart City Gujranwala",
-    "residential plots Pakistan",
-    "LDA approved plots",
-    "overseas Pakistani investment",
+    "Merry Land Mardan",
+    "Subhan Smart City Mardan",
+    "Mardan housing projects",
+    "Mardan property investment",
+    "Govt approved projects Pakistan",
   ],
   openGraph: {
     type: "website",
@@ -41,11 +41,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div id="scroll-progress" aria-hidden="true" />
         <ClientEffects />
         <Navbar />
-        <main className="pt-20 w-full">{children}</main>
-        <Footer />
+        <main className="w-full">{children}</main>
         <ChatWidget />
+        <Footer />
         <a
-          href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923001234567"}`}
+          href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923179615478"}`}
           target="_blank"
           rel="noopener noreferrer"
           className="whatsapp-btn"

@@ -5,8 +5,9 @@ import ProjectDetail from "@/components/project/ProjectDetail";
 import PageWrapper from "@/components/layout/PageWrapper";
 
 export const metadata: Metadata = {
-  title: "Merry Land | Premium Plots in Lahore",
-  description: "Invest in Merry Land — LDA-approved residential plots (3, 5, 10 Marla) in Lahore, Punjab. Easy installments. 186 plots available.",
+  title: "Merry Land | Premium Plots in Mardan",
+  description:
+    "Invest in Merry Land residential plots in Mardan. Easy installments and guided support from Ababeel Marketing & Developers.",
 };
 
 export default function MerryLandPage() {

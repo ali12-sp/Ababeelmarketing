@@ -4,7 +4,8 @@ import ProjectsClient from "./ProjectsClient";
 
 export const metadata: Metadata = {
   title: "Our Projects",
-  description: "Explore Merry Land Lahore and Subhan Smart City Gujranwala — Pakistan's most premium LDA-approved residential plot developments.",
+  description:
+    "Explore Ababeel's two active Mardan projects: Merry Land and Subhan Smart City housing society opportunities.",
 };
 
 export default function ProjectsPage() {

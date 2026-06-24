@@ -34,7 +34,6 @@ export default function GalleryClient() {
         label="Media"
         title={<>Project <span style={{ color: "#C9A84C", fontStyle: "italic" }}>Gallery</span></>}
         subtitle="A visual journey through Merry Land and Subhan Smart City."
-        image="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80"
       />
 
       <GoldDivider />

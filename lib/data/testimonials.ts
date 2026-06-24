@@ -12,7 +12,7 @@ export const testimonials: Testimonial[] = [
   {
     id: 1,
     name: "Muhammad Asim Khan",
-    city: "Lahore",
+    city: "Mardan",
     rating: 5,
     text: "Ababeel made our dream of owning land a reality. The team was professional throughout the entire process — from documentation to plot handover. We couldn't be happier with our 5 Marla in Merry Land.",
     project: "Merry Land",
@@ -30,7 +30,7 @@ export const testimonials: Testimonial[] = [
   {
     id: 3,
     name: "Tariq Mehmood",
-    city: "Gujranwala",
+    city: "Mardan",
     rating: 5,
     text: "I booked a 10 Marla plot in Subhan Smart City and the experience has been exceptional. The installment plan is very manageable and the development progress is clearly visible every visit.",
     project: "Subhan Smart City",

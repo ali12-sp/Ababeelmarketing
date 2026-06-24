@@ -1,9 +1,9 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone, MessageCircle } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import AbabelLogo from "@/components/ui/AbabelLogo";
 
 const navLinks = [
@@ -11,7 +11,6 @@ const navLinks = [
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -19,42 +18,41 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isHome = pathname === "/";
+  const atHeroTop = isHome && !scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+        className="sticky top-0 z-50 transition-all duration-300"
         style={{
-          background: scrolled ? "rgba(255,255,255,0.97)" : "transparent",
-          backdropFilter: scrolled ? "blur(20px)" : "none",
-          borderBottom: scrolled ? "1px solid #EDE8DF" : "none",
-          boxShadow: scrolled ? "0 2px 24px rgba(26,26,46,0.07)" : "none",
+          background: "rgba(255,253,248,0.96)",
+          backdropFilter: atHeroTop ? "blur(18px)" : "blur(24px)",
+          borderBottom: atHeroTop ? "1px solid rgba(201,168,76,0.28)" : "1px solid rgba(201,168,76,0.28)",
+          boxShadow: atHeroTop ? "0 8px 24px rgba(26,26,46,0.06)" : "0 12px 34px rgba(26,26,46,0.08)",
         }}
       >
-        <div className="container-custom flex items-center justify-between h-20">
+        <div className={`container-custom flex items-center justify-between transition-all duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] ${scrolled ? "h-16" : "h-[74px]"}`}>
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <AbabelLogo size={44} color="#C9A84C" />
+          <Link href="/" className="group flex items-center gap-2.5 lg:justify-self-start">
+            <AbabelLogo size={scrolled ? 36 : 39} color="#C9A84C" />
             <div>
               <div
-                className="text-[#C9A84C] font-bold leading-none tracking-[0.18em] text-[18px]"
+                className="text-[18px] font-extrabold leading-none tracking-[0.2em] text-[#C9A84C]"
                 style={{ fontFamily: "Cormorant Garamond, serif" }}
               >
                 ABABEEL
               </div>
               <div
-                className="text-[9px] tracking-[0.22em] uppercase leading-none mt-0.5 font-light transition-colors duration-500"
-                style={{ color: scrolled ? "#5A6478" : "#CBD5E1" }}
+                className="mt-0.5 text-[9px] font-bold uppercase leading-none tracking-[0.22em] transition-colors duration-300"
+                style={{ color: "#263247" }}
               >
                 Marketing & Developers
               </div>
@@ -62,25 +60,25 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden items-center gap-8 lg:flex lg:justify-self-center">
             {navLinks.map((link) => {
               const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="relative text-sm font-medium transition-colors duration-200 group hover:!text-[#C9A84C]"
+                  className="group relative inline-flex h-10 items-center px-1 text-[13px] font-bold transition-all duration-200 hover:!text-[#C9A84C]"
                   style={{
-                    color: isActive ? "#C9A84C" : scrolled ? "#5A6478" : "#CBD5E1",
+                    color: isActive ? "#C9A84C" : "#394052",
                     fontFamily: "DM Sans, sans-serif",
                   }}
                 >
                   {link.label}
                   <span
-                    className="absolute -bottom-1 left-0 h-px transition-all duration-300 group-hover:w-full"
+                    className="absolute bottom-1 left-1/2 h-0.5 -translate-x-1/2 rounded-full transition-all duration-300 group-hover:w-7"
                     style={{
-                      background: "#C9A84C",
-                      width: isActive ? "100%" : "0%",
+                      background: "linear-gradient(90deg, transparent, #F2D98A, transparent)",
+                      width: isActive ? "30px" : "0px",
                     }}
                   />
                 </Link>
@@ -89,28 +87,16 @@ export default function Navbar() {
           </div>
 
           {/* Right CTAs */}
-          <div className="hidden lg:flex items-center gap-3">
-            <a
-              href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923001234567"}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
-              style={{
-                background: "#25D366",
-                color: "white",
-                fontFamily: "DM Sans, sans-serif",
-              }}
-            >
-              <MessageCircle size={15} />
-              WhatsApp
-            </a>
+          <div className="hidden items-center gap-2 lg:flex lg:justify-self-end">
             <Link
               href="/contact"
-              className="flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:bg-[rgba(201,168,76,0.1)]"
+              className="inline-flex h-10 items-center justify-center rounded-md px-5 text-[13px] font-extrabold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_rgba(201,168,76,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A84C]/45"
               style={{
-                border: "1px solid #C9A84C",
-                color: "#C9A84C",
+                background: "linear-gradient(135deg, #F2D98A 0%, #C9A84C 100%)",
+                border: "1px solid rgba(138,106,22,0.32)",
+                color: "#0B1628",
                 fontFamily: "DM Sans, sans-serif",
+                boxShadow: "0 12px 24px rgba(201,168,76,0.24), inset 0 1px 0 rgba(255,255,255,0.45)",
               }}
             >
               Enquire Now
@@ -120,7 +106,7 @@ export default function Navbar() {
           {/* Mobile hamburger */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden p-2 text-[#C9A84C]"
+            className="rounded-full border border-[#C9A84C]/28 bg-[#FFFDF8]/72 p-2 text-[#0B1628] transition hover:bg-[#FFFDF8] hover:text-[#C9A84C] lg:hidden"
             aria-label="Toggle menu"
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -137,9 +123,9 @@ export default function Navbar() {
             exit={{ opacity: 0, x: "100%" }}
             transition={{ type: "tween", duration: 0.3 }}
             className="fixed inset-0 z-40 lg:hidden flex flex-col"
-            style={{ background: "linear-gradient(180deg, #0D1E38 0%, #0B1628 100%)" }}
+            style={{ background: "linear-gradient(180deg, #FFFDF8 0%, #F8F2E7 100%)" }}
           >
-            <div className="flex items-center justify-between h-20 px-6 border-b border-[rgba(201,168,76,0.15)]">
+            <div className="flex h-[74px] items-center justify-between border-b border-[rgba(201,168,76,0.25)] px-6">
               <div className="flex items-center gap-2">
                 <AbabelLogo size={38} color="#C9A84C" />
                 <span
@@ -149,7 +135,7 @@ export default function Navbar() {
                   ABABEEL
                 </span>
               </div>
-              <button onClick={() => setMenuOpen(false)} className="text-[#C9A84C]">
+              <button onClick={() => setMenuOpen(false)} className="text-[#0B1628]">
                 <X size={24} />
               </button>
             </div>
@@ -163,10 +149,11 @@ export default function Navbar() {
                 >
                   <Link
                     href={link.href}
+                    onClick={() => setMenuOpen(false)}
                     className="block py-4 text-2xl border-b border-[rgba(255,255,255,0.05)] transition-colors"
                     style={{
                       fontFamily: "Cormorant Garamond, serif",
-                      color: pathname === link.href ? "#C9A84C" : "#F5F0E8",
+                      color: pathname === link.href ? "#C9A84C" : "#1A1A2E",
                     }}
                   >
                     {link.label}
@@ -175,19 +162,26 @@ export default function Navbar() {
               ))}
             </div>
             <div className="mt-auto p-8 flex flex-col gap-3">
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center gap-2 rounded-md py-4 font-bold"
+                style={{
+                  background: "linear-gradient(135deg, #F2D98A 0%, #C9A84C 100%)",
+                  color: "#0B1628",
+                  boxShadow: "0 14px 28px rgba(201,168,76,0.24)",
+                }}
+                >
+                Enquire Now
+              </Link>
               <a
-                href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923001234567"}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-4 rounded-sm font-medium"
-                style={{ background: "#25D366", color: "white" }}
-              >
-                <MessageCircle size={18} /> WhatsApp Us
-              </a>
-              <a
-                href={`tel:${process.env.NEXT_PUBLIC_PHONE_NUMBER || "+923001234567"}`}
-                className="flex items-center justify-center gap-2 py-4 rounded-sm font-medium"
-                style={{ border: "1px solid #C9A84C", color: "#C9A84C" }}
+                href="tel:0937265553"
+                className="flex items-center justify-center gap-2 rounded-md py-4 font-bold"
+                style={{
+                  background: "rgba(255,255,255,0.74)",
+                  border: "1px solid rgba(201,168,76,0.45)",
+                  color: "#8A6A16",
+                }}
               >
                 <Phone size={18} /> Call Now
               </a>

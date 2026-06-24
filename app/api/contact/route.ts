@@ -19,7 +19,7 @@ export async function POST(req: Request) {
         const resend = new Resend(process.env.RESEND_API_KEY);
         await resend.emails.send({
           from: "Ababeel Website <noreply@ababeel.com.pk>",
-          to: [process.env.CONTACT_EMAIL || "info@ababeel.com.pk"],
+          to: [process.env.CONTACT_EMAIL || "ababeelventure0786@gmail.com"],
           subject: `New Enquiry: ${name} — ${projectInterest}`,
           html: `
             <h2>New Property Enquiry</h2>

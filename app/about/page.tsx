@@ -4,7 +4,8 @@ import AboutClient from "./AboutClient";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about Ababeel Marketing & Developers — 10+ years of building premium real estate in Pakistan.",
+  description:
+    "Learn about Ababeel Marketing & Developers and its verified real estate and housing opportunities in Mardan.",
 };
 
 export default function AboutPage() {

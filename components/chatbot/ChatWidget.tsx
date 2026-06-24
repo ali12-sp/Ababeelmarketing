@@ -25,7 +25,7 @@ export default function ChatWidget() {
       id: "welcome",
       role: "assistant",
       content:
-        "As-salamu alaykum! 👋 I'm the Ababeel Assistant. I'm here to help you find the perfect plot in Merry Land Lahore or Subhan Smart City Gujranwala.\n\nWhat would you like to know?",
+        "As-salamu alaykum! 👋 I'm the Ababeel Assistant. I'm here to help you find the perfect plot in Merry Land or Subhan Smart City in Mardan.\n\nWhat would you like to know?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -239,7 +239,7 @@ export default function ChatWidget() {
 
             {/* Footer */}
             <div className="text-center py-1.5 pb-2">
-              <span className="text-[#8B9BB4] text-[10px]">Powered by Claude AI</span>
+              <span className="text-[#8B9BB4] text-[10px]">Powered by Google Gemini</span>
             </div>
           </motion.div>
         )}
